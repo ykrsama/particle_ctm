@@ -32,6 +32,13 @@ data:
   train_shard_by_rows: true
 
 model:
+  # type selects which architecture to build.
+  # Valid: particle_ctm | particle_synapse.
+  # Keys outside the per-type comment block below are silently ignored by the
+  # other constructor, so flipping `type` is the only change needed to switch.
+  type: particle_synapse
+
+  # --- common to both ---
   input_dim: 17
   num_classes: 10
   pair_input_dim: 4
@@ -40,24 +47,35 @@ model:
   pair_embed_dims: [64, 64, 64]
   use_pre_activation_pair: false
   num_heads: 8
-  iterations: 45
+  iterations: 35
+  dropout: 0.0
+  trim: true
+  fc_params: []
+  activation: gelu
+
+  # --- particle_ctm only ---
   memory_length: 15
   memory_hidden_dims: null  # null = shallow NLM; int = deep NLM with this hidden dim
   d_model_qkv: 128
   d_model_o: 128
   n_synch_qkv: 24
   n_synch_o: 24
-  dropout: 0.0
-  trim: true
-  fc_params: []
-  activation: gelu
+  # qk_norm: false
+  # scale_head: true
+  # scale_resid: true
+
+  # --- particle_synapse only ---
+  d_ff: 1536                      # null => 4 * embed_dim
+  synapse_memory_length: 15       # falls back to memory_length if unset
+  synapse_memory_hidden_dims: null  # null => shallow NLM; falls back to memory_hidden_dims if unset
+  n_synch_out: 32
 
 train:
   batch_size: 256
   lr: 3.0e-4
   weight_decay: 0.0 # 1.0e-4
-  warmup_steps: 300
-  total_steps:  50000
+  warmup_steps: 100
+  total_steps: 2000000
   log_every: 50
   val_every: 500
   seed: 42

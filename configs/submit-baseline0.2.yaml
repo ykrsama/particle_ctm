@@ -47,7 +47,7 @@ model:
   pair_embed_dims: [64, 64, 64]
   use_pre_activation_pair: false
   num_heads: 8
-  iterations: 40
+  iterations: 35
   dropout: 0.0
   trim: true
   fc_params: []
@@ -72,7 +72,7 @@ model:
 
 train:
   batch_size: 256
-  lr: 6.0e-4
+  lr: 8.0e-4
   weight_decay: 0.0 # 1.0e-4
   warmup_steps: 300
   total_steps:  250000

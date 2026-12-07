@@ -54,9 +54,9 @@ model:
 
 train:
   batch_size: 256
-  lr: 3.0e-4
+  lr: 8.0e-4
   weight_decay: 0.0 # 1.0e-4
-  warmup_steps: 600
+  warmup_steps: 300
   total_steps:  100000
   log_every: 50
   val_every: 500
